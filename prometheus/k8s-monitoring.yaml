@@ -30,6 +30,16 @@ data:
         static_configs:
           - targets: ['gateway-server:8000']
 
+      - job_name: 'reservation-server'
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ['reservation-server:8082']
+
+      - job_name: 'batch-server'
+        metrics_path: '/actuator/prometheus'
+        static_configs:
+          - targets: ['batch-server:8083']
+
 ---
 # --- 2. Prometheus Deployment ---
 apiVersion: apps/v1

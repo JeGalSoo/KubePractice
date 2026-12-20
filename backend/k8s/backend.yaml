@@ -47,7 +47,7 @@ spec:
             - name: SPRING_ELASTICSEARCH_URIS
               value: "http://host.docker.internal:9200"
             - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
-              value: "host.docker.internal:9092"
+              value: "host.docker.internal:9094"
             - name: SPRING_DATA_REDIS_HOST
               value: "host.docker.internal"
 ---

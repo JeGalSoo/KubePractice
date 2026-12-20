@@ -47,6 +47,16 @@ public class AuthController {
     }
 
     /**
+     * Refresh Token으로 Access Token을 재발급합니다.
+     * @param body {"refreshToken": "..."}
+     * @return 새 Access Token을 포함한 인증 응답
+     */
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthResponse> refresh(@RequestBody Map<String, String> body) {
+        return ResponseEntity.ok(authService.refresh(body.get("refreshToken")));
+    }
+
+    /**
      * 사용자 이름과 등 기타 정보로 이메일(아이디)을 찾습니다.
      * @param request 아이디 찾기 요청 데이터
      * @return 찾은 이메일 정보

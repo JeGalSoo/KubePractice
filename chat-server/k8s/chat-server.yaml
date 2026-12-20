@@ -43,7 +43,7 @@ spec:
             - name: SPRING_CONFIG_IMPORT
               value: "optional:configserver:http://config-server:8888"
             - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
-              value: "host.docker.internal:9092"
+              value: "host.docker.internal:9094"
             - name: SPRING_DATA_REDIS_HOST
               value: "host.docker.internal"
             - name: SPRING_DATASOURCE_URL

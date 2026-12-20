@@ -1,0 +1,32 @@
+{
+  "title": "MSA Overview",
+  "uid": "msa-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    { "id": 1, "type": "stat", "title": "서비스 UP 상태 (1=UP)", "gridPos": {"h":6,"w":24,"x":0,"y":0},
+      "datasource": {"type":"prometheus","uid":"prometheus"},
+      "targets": [ {"expr":"up","legendFormat":"{{job}}","refId":"A"} ] },
+    { "id": 2, "type": "timeseries", "title": "초당 HTTP 요청 수 (서비스별)", "gridPos": {"h":8,"w":12,"x":0,"y":6},
+      "datasource": {"type":"prometheus","uid":"prometheus"},
+      "targets": [ {"expr":"sum by (application) (rate(http_server_requests_seconds_count[1m]))","legendFormat":"{{application}}","refId":"A"} ] },
+    { "id": 3, "type": "timeseries", "title": "5xx 에러율", "gridPos": {"h":8,"w":12,"x":12,"y":6},
+      "datasource": {"type":"prometheus","uid":"prometheus"},
+      "targets": [ {"expr":"sum by (application) (rate(http_server_requests_seconds_count{status=~\"5..\"}[1m]))","legendFormat":"{{application}}","refId":"A"} ] },
+    { "id": 4, "type": "timeseries", "title": "평균 응답시간 (초)", "gridPos": {"h":8,"w":12,"x":0,"y":14},
+      "datasource": {"type":"prometheus","uid":"prometheus"},
+      "targets": [ {"expr":"sum by (application) (rate(http_server_requests_seconds_sum[1m])) / sum by (application) (rate(http_server_requests_seconds_count[1m]))","legendFormat":"{{application}}","refId":"A"} ] },
+    { "id": 5, "type": "timeseries", "title": "JVM Heap 사용량 (bytes)", "gridPos": {"h":8,"w":12,"x":12,"y":14},
+      "datasource": {"type":"prometheus","uid":"prometheus"},
+      "targets": [ {"expr":"sum by (application) (jvm_memory_used_bytes{area=\"heap\"})","legendFormat":"{{application}}","refId":"A"} ] },
+    { "id": 6, "type": "timeseries", "title": "CPU 사용률", "gridPos": {"h":8,"w":12,"x":0,"y":22},
+      "datasource": {"type":"prometheus","uid":"prometheus"},
+      "targets": [ {"expr":"process_cpu_usage","legendFormat":"{{application}}","refId":"A"} ] },
+    { "id": 7, "type": "timeseries", "title": "DB 커넥션 풀 (active / max)", "gridPos": {"h":8,"w":12,"x":12,"y":22},
+      "datasource": {"type":"prometheus","uid":"prometheus"},
+      "targets": [ {"expr":"hikaricp_connections_active","legendFormat":"{{application}} active","refId":"A"},
+                   {"expr":"hikaricp_connections_max","legendFormat":"{{application}} max","refId":"B"} ] }
+  ]
+}

@@ -45,3 +45,13 @@ scrape_configs:
       - targets: ['reservation-server:8082']
       # [로컬 개발 직접 실행]
       # - targets: ['host.docker.internal:8082']
+
+  - job_name: 'batch-server'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['batch-server:8083']
+
+  - job_name: 'config-server'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['config-server:8888']

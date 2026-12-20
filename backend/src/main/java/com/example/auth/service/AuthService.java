@@ -34,4 +34,11 @@ public interface AuthService {
      * @return 발급된 임시 비밀번호
      */
     String resetPassword(ResetPasswordRequest request);
+
+    /**
+     * 유효한 Refresh Token으로 새 Access Token을 발급합니다.
+     * @param refreshToken 로그인 시 발급받은 Refresh Token
+     * @return 새 Access Token이 담긴 인증 응답
+     */
+    AuthResponse refresh(String refreshToken);
 }

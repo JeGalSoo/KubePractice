@@ -114,6 +114,30 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     @Transactional(readOnly = true)
+    public AuthResponse refresh(String refreshTokenString) {
+        if (refreshTokenString == null || !jwtUtil.validateToken(refreshTokenString)
+                || !jwtUtil.isRefreshToken(refreshTokenString)) {
+            throw new IllegalArgumentException("유효하지 않은 리프레시 토큰입니다.");
+        }
+        RefreshToken stored = refreshTokenRepository.findByToken(refreshTokenString)
+                .orElseThrow(() -> new IllegalArgumentException("유효하지 않은 리프레시 토큰입니다."));
+        if (stored.isExpired()) {
+            throw new IllegalArgumentException("만료된 리프레시 토큰입니다. 다시 로그인해주세요.");
+        }
+        User user = stored.getUser();
+        return AuthResponse.builder()
+                .accessToken(jwtUtil.generateAccessToken(user.getEmail(), user.getRole().name()))
+                .refreshToken(refreshTokenString)
+                .deviceId(stored.getDeviceId())
+                .userId(user.getId())
+                .email(user.getEmail())
+                .name(user.getName())
+                .role(user.getRole().name())
+                .build();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public String findId(FindIdRequest request) {
         User user = userRepository.findByNameAndPhone(request.getName(), request.getPhone())
                 .orElseThrow(() -> new IllegalArgumentException("입력하신 정보와 일치하는 회원을 찾을 수 없습니다."));

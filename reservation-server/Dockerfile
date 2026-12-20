@@ -9,8 +9,9 @@ FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 COPY --from=builder /app/build/libs/*.jar app.jar
 EXPOSE 8082
-ENTRYPOINT ["java", "-jar", \
+# JVM 옵션은 반드시 -jar 앞에 위치해야 함
+ENTRYPOINT ["java", \
   "-Xms256m", "-Xmx512m", \
   "-XX:+UseG1GC", \
   "-XX:MaxGCPauseMillis=200", \
-  "app.jar"]
+  "-jar", "app.jar"]

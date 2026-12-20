@@ -40,6 +40,13 @@ class AuthControllerTest {
     @MockBean
     private AuthService authService;
 
+    // @WebMvcTest가 스캔하는 JwtAuthenticationFilter의 의존성
+    @MockBean
+    private com.example.auth.util.JwtUtil jwtUtil;
+
+    @MockBean
+    private org.springframework.security.core.userdetails.UserDetailsService userDetailsService;
+
     @Test
     @DisplayName("회원가입 API 테스트")
     @WithMockUser
@@ -115,5 +122,21 @@ class AuthControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.temporaryPassword").value("temp1234"));
+    }
+
+    @Test
+    @DisplayName("토큰 갱신 API 테스트")
+    @WithMockUser
+    void refresh() throws Exception {
+        AuthResponse response = AuthResponse.builder()
+                .accessToken("new_access").refreshToken("rt").email("test@example.com").role("USER").build();
+        given(authService.refresh("rt")).willReturn(response);
+
+        mockMvc.perform(post("/api/auth/refresh")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"refreshToken\":\"rt\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").value("new_access"));
     }
 }

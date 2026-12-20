@@ -66,12 +66,25 @@ public class JwtUtil {
             log.warn("지원하지 않는 JWT 토큰입니다: {}", e.getMessage());
         } catch (MalformedJwtException e) {
             log.warn("잘못된 JWT 토큰입니다: {}", e.getMessage());
-        } catch (SecurityException e) {
+        } catch (SecurityException | io.jsonwebtoken.security.SignatureException e) {
             log.warn("JWT 서명이 유효하지 않습니다: {}", e.getMessage());
         } catch (IllegalArgumentException e) {
             log.warn("JWT 토큰이 비어있습니다: {}", e.getMessage());
         }
         return false;
+    }
+
+    /** 토큰의 type 클레임("access" / "refresh")을 반환합니다. */
+    public String getTokenType(String token) {
+        return parseClaims(token).get("type", String.class);
+    }
+
+    public boolean isAccessToken(String token) {
+        return "access".equals(getTokenType(token));
+    }
+
+    public boolean isRefreshToken(String token) {
+        return "refresh".equals(getTokenType(token));
     }
 
     public long getRefreshTokenExpiration() {

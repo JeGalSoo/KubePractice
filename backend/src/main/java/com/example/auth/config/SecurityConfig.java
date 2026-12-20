@@ -43,10 +43,12 @@ public class SecurityConfig {
                     "/api/auth/login",
                     "/api/auth/refresh",
                     "/api/auth/find-id",
-                    "/api/auth/find-password",
                     "/api/auth/reset-password",
                     "/uploads/**",
-                    "/actuator/**"
+                    "/actuator/**",
+                    "/swagger-ui.html",
+                    "/swagger-ui/**",
+                    "/v3/api-docs/**"
                 ).permitAll()
                 .requestMatchers("/api/admin/**", "/api/performance/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
