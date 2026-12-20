@@ -13,6 +13,9 @@ global:
 # 로컬 환경으로 전환 시 targets를 아래 주석으로 교체하세요.
 # ============================================================
 
+rule_files:
+  - /etc/prometheus/alert-rules.yml
+
 scrape_configs:
   - job_name: 'backend'
     metrics_path: '/actuator/prometheus'
