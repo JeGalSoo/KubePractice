@@ -27,7 +27,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(controllers = AuthController.class)
+@WebMvcTest(controllers = AuthController.class, properties = "auth.reset-password.expose-temp-password=true")
 @AutoConfigureMockMvc(addFilters = false) // JWT 필터 등 보안 필터 비활성화하여 컨트롤러 로직만 테스트
 class AuthControllerTest {
 

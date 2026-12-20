@@ -22,6 +22,9 @@ public class AuthController {
 
     private final AuthService authService;
 
+    @org.springframework.beans.factory.annotation.Value("${auth.reset-password.expose-temp-password:false}")
+    private boolean exposeTempPassword;
+
     /**
      * 신규 사용자 회원가입을 처리합니다.
      * @param request 회원가입 정보 (이메일, 비밀번호 등)
@@ -79,7 +82,10 @@ public class AuthController {
         String tempPassword = authService.resetPassword(request);
         Map<String, String> response = new HashMap<>();
         response.put("message", "임시 비밀번호가 발급되었습니다. 로그인 후 비밀번호를 변경해주세요.");
-        response.put("temporaryPassword", tempPassword); // 현재는 이메일 발송 대신 직접 반환
+        // 메일 발송 연동 전까지는 개발 환경에서만 임시 비밀번호를 응답에 노출한다. (운영 기본값: false)
+        if (exposeTempPassword) {
+            response.put("temporaryPassword", tempPassword);
+        }
         return ResponseEntity.ok(response);
     }
 }
